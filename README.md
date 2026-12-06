@@ -12,7 +12,7 @@ How often does a character's reading in one language (Mandarin, Cantonese, Japan
 
 ## Inputs (not redistributed here)
 - Unihan database, Unicode 18.0 (`Unihan.zip` from https://www.unicode.org/Public/UCD/latest/ucd/), unzipped into `data/unihan/`.
-- A Korean Basic Dictionary (KRDict, National Institute of Korean Language, https://krdict.korean.go.kr) extract of Sino-Korean words with their characters, as JSON (`KO` path at the top of `readings.py`).
+- A Korean Basic Dictionary (KRDict, National Institute of Korean Language, https://krdict.korean.go.kr) extract of Sino-Korean words with their characters, as JSON at `data/read_ko.json`. KRDict data are not redistributed here; they are available from the National Institute of Korean Language under its own terms of use.
 
 ## Licence
 Code: MIT. Results, rules and derived tables: CC BY 4.0. Unihan-derived data are subject to the Unicode License.

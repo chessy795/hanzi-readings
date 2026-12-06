@@ -11,7 +11,7 @@ usage: python -I -X utf8 readings.py      out: RESULTS.md, RULES.md, readings.cs
 import collections, csv, json, math, random, re, time, unicodedata
 
 UNI = 'data/unihan/Unihan_Readings.txt'
-KO = 'C:/Users/mwp5a/claude/yt_lang_ext/ext/data/read_ko.json'
+KO = 'data/read_ko.json'
 CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'
 JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'
 JONG = [''] + list('ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ')
