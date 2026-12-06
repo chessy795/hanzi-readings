@@ -377,10 +377,10 @@ O += ['', '## Limits', '',
       '- Korean words only. Japanese compounds change their readings inside a word (doubling, voicing), which is a separate question.', '']
 
 # ---- harder split: whole phonetic families held out together (Unihan kPhonetic, Casey's classes) ----
-fam = {}
+fam = {}; multi = set()
 for ln in open('data/unihan/Unihan_DictionaryLikeData.txt', encoding='utf8'):
     if '\tkPhonetic\t' in ln:
-        cp, _, v = ln.rstrip('\n').split('\t'); fam[chr(int(cp[2:], 16))] = re.sub(r'[^0-9]', '', v.split()[0])
+        cp, _, v = ln.rstrip('\n').split('\t'); fam[chr(int(cp[2:], 16))] = re.sub(r'[^0-9]', '', v.split()[0]); multi.add(chr(int(cp[2:], 16))) if len(v.split()) > 1 else None
 _folds_random = folds_of
 def folds_of(chars, seed):
     random.seed(seed); groups = collections.defaultdict(list)
@@ -404,6 +404,35 @@ for t, a_, b_ in (('ko', 'yue', 'zh'), ('ja', 'yue', 'zh'), ('vi', 'yue', 'zh'))
     O.append(f'| Guessing {NAMES[t]}: {NAMES[a_]} against {NAMES[b_]} | {acc(P, a_, t, "syllable", main):.0%} vs {acc(P, b_, t, "syllable", main):.0%} '
              f'| {acc(PF, a_, t, "syllable", main):.0%} vs {acc(PF, b_, t, "syllable", main):.0%} | {x} | {y} | {pv(pv_)} |')
 O.append('')
+
+# ---- family-level uncertainty and coda-group summary (numbers quoted in the paper) ----
+def right(pred, s_, t, c): return pred[(s_, t)][c]['syllable'] == syl(read[c][t])
+groups = collections.defaultdict(list)
+for c in main: groups[fam.get(c, 'solo' + c)].append(c)
+G = list(groups.values()); random.seed(7)
+O += ['## Family-level check (main set, phonetic families held out)', '',
+      'Characters in one phonetic family are not independent. Here the difference between Cantonese and Mandarin as sources is '
+      'resampled by family (2,000 bootstrap draws over the families), and a sign test is run over families instead of characters.', '',
+      '| Target | Cantonese minus Mandarin | 95% interval (families resampled) | families Cantonese better | families Mandarin better | p |', '|---|---|---|---|---|---|']
+for t in ('ko', 'ja'):
+    d = [(sum(right(PF, 'yue', t, c) - right(PF, 'zh', t, c) for c in g), len(g)) for g in G]
+    est = sum(x for x, _ in d) / len(main); bs = []
+    for _ in range(2000):
+        smp = [d[random.randrange(len(d))] for _ in d]; bs.append(sum(x for x, _ in smp) / sum(n for _, n in smp))
+    bs.sort(); a_ = sum(1 for x, _ in d if x > 0); b_ = sum(1 for x, _ in d if x < 0); n_ = a_ + b_
+    p_ = min(1, 2 * sum(math.comb(n_, i) for i in range(min(a_, b_) + 1)) / 2 ** n_)
+    O.append(f'| {NAMES[t]} | {est * 100:.1f} points | {bs[49] * 100:.1f} to {bs[1949] * 100:.1f} | {a_} | {b_} | {pv(p_)} |')
+O += ['', '## Coda groups combined (main set, random split, whole syllable)', '',
+      '| Target | group | characters | from Mandarin | from Cantonese | Cantonese minus Mandarin (points) | share of the net advantage |', '|---|---|---|---|---|---|---|']
+for t in ('ko', 'ja'):
+    tot = sum(right(P, 'yue', t, c) - right(P, 'zh', t, c) for c in main)
+    for gname, test in (('-p, -t, -k or -m', lambda r: r[-1:] in ('p', 't', 'k', 'm')), ('other', lambda r: r[-1:] not in ('p', 't', 'k', 'm'))):
+        cs = [c for c in main if test(read[c]['yue'][1])]
+        y_ = sum(right(P, 'yue', t, c) for c in cs); z_ = sum(right(P, 'zh', t, c) for c in cs)
+        O.append(f'| {NAMES[t]} | {gname} | {len(cs)} | {z_ / len(cs):.1%} | {y_ / len(cs):.1%} | {(y_ - z_) / len(cs) * 100:.1f} | {(y_ - z_) / tot:.0%} |')
+O += ['', f'Gap for Korean, random split: {(acc(P, "yue", "ko", "syllable", main) - acc(P, "zh", "ko", "syllable", main)) * 100:.1f} points; '
+      f'family split: {(acc(PF, "yue", "ko", "syllable", main) - acc(PF, "zh", "ko", "syllable", main)) * 100:.1f}. '
+      f'Main-set characters listing more than one kPhonetic class: {sum(1 for c in main if c in multi)}.', '']
 open('RESULTS.md', 'w', encoding='utf8').write('\n'.join(O) + '\n')
 
 # ---- RULES.md: the correspondences themselves ----

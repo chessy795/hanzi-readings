@@ -274,3 +274,23 @@ Characters that share a phonetic component often share a reading. Here every cha
 | Guessing Japanese: Cantonese against Mandarin | 49% vs 41% | 45% vs 34% | 373 | 159 | <0.001 |
 | Guessing Vietnamese: Cantonese against Mandarin | 35% vs 31% | 30% vs 26% | 301 | 207 | <0.001 |
 
+## Family-level check (main set, phonetic families held out)
+
+Characters in one phonetic family are not independent. Here the difference between Cantonese and Mandarin as sources is resampled by family (2,000 bootstrap draws over the families), and a sign test is run over families instead of characters.
+
+| Target | Cantonese minus Mandarin | 95% interval (families resampled) | families Cantonese better | families Mandarin better | p |
+|---|---|---|---|---|---|
+| Korean | 13.4 points | 10.6 to 16.5 | 302 | 124 | <0.001 |
+| Japanese | 11.2 points | 8.3 to 13.9 | 260 | 118 | <0.001 |
+
+## Coda groups combined (main set, random split, whole syllable)
+
+| Target | group | characters | from Mandarin | from Cantonese | Cantonese minus Mandarin (points) | share of the net advantage |
+|---|---|---|---|---|---|---|
+| Korean | -p, -t, -k or -m | 460 | 9.8% | 44.8% | 35.0 | 77% |
+| Korean | other | 1452 | 49.9% | 53.1% | 3.2 | 23% |
+| Japanese | -p, -t, -k or -m | 460 | 22.8% | 42.4% | 19.6 | 54% |
+| Japanese | other | 1452 | 46.3% | 51.6% | 5.3 | 46% |
+
+Gap for Korean, random split: 10.9 points; family split: 13.4. Main-set characters listing more than one kPhonetic class: 442.
+
