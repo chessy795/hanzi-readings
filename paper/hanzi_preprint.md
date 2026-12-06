@@ -1,6 +1,6 @@
 # Is Cantonese a better guide than Mandarin to Korean and Japanese character readings? A five-language comparison
 
-Peter Pang · Preprint v0.4, December 2026 · Code and data: https://github.com/chessy795/hanzi-readings
+Peter Pang · Preprint v0.5, December 2026 · Code and data: https://github.com/chessy795/hanzi-readings
 
 
 ## Abstract
@@ -51,11 +51,13 @@ All scores are for characters held out from training, using 10-fold cross-valida
 
 ### 2.3 Checks
 
-Three checks test whether the ordering of sources depends on choices we made.
+Five checks test whether the ordering of sources depends on choices we made.
 
 - **Paired sign tests.** For two sources and one target, we counted the characters only the first source gets right and those only the second gets right, and applied a two-sided sign test.
 - **A second model.** A logistic regression on the source onset, rime, tone and their combinations, fixed before looking at results, was run on the same folds.
 - **Held-out phonetic families.** Characters that share a phonetic component often share a reading, so a random split lets the model see a test character's relatives. In the harder split, every character of one phonetic family was put in the same fold, using the first class listed in Unihan kPhonetic (Casey's phonetic classes). Of the 1,912 characters, 1,908 have a class, in 982 classes; 442 characters list more than one class, so some relatives can still fall in different folds. Because characters in one family are not independent, we also resampled the Cantonese-Mandarin difference by family (2,000 bootstrap draws) and ran sign tests over families.
+- **A measure without a model.** In the spirit of Lai (2024), we measured how much a source syllable tells about the target syllable as mutual information, corrected for chance: we subtracted its mean when the source syllables are shuffled over the characters (200 shuffles) and divided by what is left of the target's uncertainty. Shuffling keeps each source's number of distinct syllables, so a source with many syllables gets no credit for that alone.
+- **Weighting by use.** Each character was counted once for every KRDict Sino-Korean word that uses it (38,948 uses), so that common characters weigh more.
 
 ### 2.4 Korean words
 
@@ -97,6 +99,8 @@ The harder split strengthened the result (Table 2). With whole phonetic families
 | Vietnamese | 35% vs 31% | 30% vs 26% | 301 | 207 | < .001 |
 
 *Note.* Counts and p values are for the family split, counted over characters; Section 3.2 gives the family-level test.
+
+The two further checks agree. Corrected for chance, Cantonese syllables remove 62% of the uncertainty about the Korean syllable against 49% for Mandarin, and 55% against 46% for Japanese. Weighted by use in KRDict words, the Cantonese lead grows, to 51.9% against 38.7% for Korean and 47.8% against 36.8% for Japanese. The chance-corrected measure also agrees with the logistic regression on Vietnamese: as a source it scores highest for Korean (68%), so the lookup understates it (Section 4.1).
 
 ### 3.3 Where the advantage comes from
 
@@ -145,7 +149,7 @@ On one set of 1,912 characters, a Cantonese reading guesses the Korean and Japan
 
 ## Declarations
 
-**Funding.** None. **Competing interests.** None. **Data availability.** Unihan is distributed by the Unicode Consortium under the Unicode License. The derived reading table, rule tables (RULES.md), full results (RESULTS.md) and code (readings.py) are at the repository above. KRDict words were used to select characters, to choose the Korean reading where Unihan lists several, and to form the word test; KRDict data are not redistributed and are available from the National Institute of Korean Language under its terms of use. **Use of language models.** Claude (Anthropic) assisted with coding and writing; the author checked all results and is responsible for the content.
+**Funding.** None. **Competing interests.** None. **Data availability.** Unihan is distributed by the Unicode Consortium under the Unicode License. The derived reading table, rule tables (RULES.md), full results (RESULTS.md, EXTRAS.md) and code (readings.py, extras.py) are at the repository above. KRDict words were used to select characters, to choose the Korean reading where Unihan lists several, and to form the word test; KRDict data are not redistributed and are available from the National Institute of Korean Language under its terms of use. **Use of language models.** Claude (Anthropic) assisted with coding and writing; the author checked all results and is responsible for the content.
 
 ## Open practices statement
 
@@ -160,6 +164,8 @@ Chang, K., Cui, C., Kim, Y., & Mortensen, D. R. (2022). WikiHan: A new comparati
 Im, J., & Kim, M. (2020). 廣東 粤語와 한국 한자어의 음운 비교 연구: 入聲韻, 陽聲韻을 중심으로 [A phonological comparison of Cantonese and Sino-Korean words: Entering-tone and nasal-coda rhymes]. *中國學 (Journal of Chinese Studies), 73*, 149–166. https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10625732
 
 Kurosawa, A. (2012). *Development of teaching materials on the on reading of kanji for L1-Chinese-speaking learners of Japanese: With a focus on Sino-Japanese words that include nissho or entering tone* (KAKENHI 21520522 final report). https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-21520522/
+
+Lai, Y. (2024). Mutual predictiveness of sound correspondences for reconstruction and language subgrouping: The case of Gyalrongic preinitials. *Diachronica*. https://doi.org/10.1075/dia.23025.lai
 
 Lee-Kim, S.-I., Ren, X., & Mok, P. (2021). Phonological similarity effects in cross-script word processing: Evidence from Sino-Korean word processing by Cantonese learners. *The Mental Lexicon, 16*(2-3), 325–361. https://doi.org/10.1075/ml.20001.lee
 
