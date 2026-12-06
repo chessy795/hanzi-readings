@@ -1,6 +1,6 @@
 # Is Cantonese a better guide than Mandarin to Korean and Japanese character readings? A five-language comparison
 
-Peter Pang · Preprint v0.3, December 2026 · Code and data: https://github.com/chessy795/hanzi-readings
+Peter Pang · Preprint v0.4, December 2026 · Code and data: https://github.com/chessy795/hanzi-readings
 
 
 ## Abstract
@@ -11,11 +11,17 @@ Many learners of Korean and Japanese already know Chinese characters through Man
 
 ## 1. Introduction
 
-A Hong Kong student starting Korean meets 학교 "school" and 학생 "student" in the first week. Both are spelled with 학 *hak* for the character 學, which the student reads *hok6* in Cantonese. A classmate from Beijing reads the same character *xué*. The Cantonese reading keeps the coda *-k* that Korean also keeps, and the Standard Mandarin reading has lost it. Teachers and textbooks often tell learners from Chinese-speaking backgrounds that their character knowledge will help with Korean and Japanese vocabulary, and it is widely noted that Cantonese keeps more of the Middle Chinese codas that Korean and Japanese borrowed (see Lee-Kim, Ren, & Mok, 2021). What learners and teachers lack is a number: how often does knowing a character's reading in one language let you guess it in another, and how much does the variety you know change that?
+A Hong Kong student starting Korean meets 학교 "school" and 학생 "student" in the first week. Both are spelled with 학 *hak* for the character 學, which the student reads *hok6* in Cantonese. A classmate from Beijing reads the same character *xué*. The Cantonese reading keeps the coda *-k* that Korean also keeps, and the Standard Mandarin reading has lost it. Teachers and textbooks often tell learners from Chinese-speaking backgrounds that their character knowledge will help with Korean and Japanese vocabulary, and it is long known that Cantonese keeps more of the Middle Chinese codas that Korean and Japanese borrowed (Im & Kim, 2020; Kurosawa, 2012; Uni & Miller, 2015). What learners and teachers lack is a number: how often does knowing a character's reading in one language let you guess it in another, and how much does the variety you know change that?
 
 ### 1.1 What has been measured
 
-Computational work has predicted character readings from other readings. Nguyen, Ngo and Chen (2018) trained a neural model on the same Unicode data to predict Cantonese pronunciations from a character's shape and its Mandarin, Korean and Vietnamese readings. The SIGTYP 2022 shared task predicted reflexes of cognate words across many language families (List, Vylomova, Forkel, Hill, & Cotterell, 2022). List (2019) inferred sound correspondence patterns across many languages automatically. These studies aim at accurate prediction or reconstruction, and their models are not meant to be read by a learner. We have searched mainly English-language work; studies written in Chinese, Korean or Japanese on reading correspondences for learners may exist that we have missed. Luo, Yang and Sun (2018) compared Korean and Mandarin readings of characters with learners of Korean in mind. Lee-Kim, Ren and Mok (2021) found that phonological similarity between Cantonese and Sino-Korean readings helped Cantonese learners of Korean in naming, though not in translation; they did not test Mandarin-speaking learners or Japanese.
+Work on reading correspondences for learners has mostly paired Mandarin with one target language. Luo, Yang and Sun (2018) and Luo, Yang, Sun and Chen (2019) tabulated how Korean onsets and rimes correspond to Mandarin ones for the characters of the Korean basic Hanja list, with learners of Korean in mind. Wang (2016) drew correspondence rules from Mandarin to Japanese on'yomi for the kanji of the Japanese Language Proficiency Test level 2, separately for each historical stratum. Both describe correspondences within the characters the rules came from, and neither includes Cantonese. Cantonese has been compared with Korean and Japanese mostly in qualitative terms. Im and Kim (2020) set the entering-tone and nasal codas of Guangzhou Cantonese beside those of Sino-Korean and argued that Cantonese speakers can use them. Kurosawa (2012) built teaching materials on entering-tone kanji for Chinese-speaking learners of Japanese, and Uni and Miller (2015) taught 50 entering-tone kanji to Cantonese-speaking learners in Malaysia with the Cantonese readings as cues. None of these studies compares Cantonese and Mandarin on the same characters, or scores how well a rule learned from some characters guesses others.
+
+Computational work has predicted readings across Chinese varieties and related languages. Nguyen, Ngo and Chen (2018) trained a neural model on the same Unicode data to predict Cantonese pronunciations from a character's shape and its Mandarin, Korean and Vietnamese readings. The SIGTYP 2022 shared task predicted reflexes of cognate words across many language families (List, Vylomova, Forkel, Hill, & Cotterell, 2022), and List (2019) inferred sound correspondence patterns across many languages automatically. Chang, Cui, Kim and Mortensen (2022) reconstructed Middle Chinese from eight modern varieties, Lu, Wang and Mortensen (2024) improved such reconstruction by predicting the modern reflexes, Luo and Sun (2025) reconstructed the Middle Chinese consonants from a rhyme dictionary and modern dialects, and Liu, Shi, Zhou and Zhang (2026) tested whether language models can learn the sound laws that lead from Middle Chinese to modern dialects. These studies aim at accurate prediction or reconstruction, mostly within Chinese. They do not take Sino-Korean or Sino-Japanese readings as targets, and their models are not meant to be read by a learner.
+
+Learner studies give a mixed picture of whether a similar reading helps. Lee-Kim, Ren and Mok (2021) found that phonological similarity between Cantonese and Sino-Korean readings helped Cantonese learners of Korean in naming, though not in translation; they did not test Mandarin-speaking learners or Japanese. Wong, Hemelstrand and Inoue (2024) found little overall effect of phonological similarity on lexical decision by Cantonese-Japanese bilinguals once word frequency and proficiency were taken into account, and Xu, Yoshihara, Lupker and Nakayama (2026) found with Chinese-Japanese bilinguals that similarity helped naming but not lexical decision.
+
+The coda difference between Cantonese and Mandarin is therefore not new. To our knowledge, what has not been done is to compare Cantonese, Mandarin and the two together as predictors of Sino-Korean and Sino-Japanese readings on characters held out from training, with whole phonetic families held out, and to measure how much of the difference comes from the codas Cantonese kept.
 
 ### 1.2 The aims of this paper
 
@@ -125,7 +131,7 @@ For whole Korean words the differences compound, because every character must be
 
 A Cantonese speaker learning Korean or Japanese starts with a measurably better guide to Sino-Xenic readings than a Mandarin speaker: about one more character in ten is guessed right, and about twice as many whole Sino-Korean words. Most of the advantage is concentrated in a small set of correspondences. Characters ending in -p, -t, -k and -m make up about a quarter of the main set, and for them the Cantonese reading turns a near-hopeless guess from Mandarin into a better-than-even one for Korean rimes. For the remaining three quarters, Cantonese keeps a smaller lead of 3 to 5 points.
 
-These are properties of the readings, not yet evidence about learners, but they point to material teachers could try. Cantonese-speaking learners could be shown that their codas carry over: Cantonese -k usually corresponds to Korean -k (學 *hok6*, 학 *hak*) and Japanese -ku or -ki, Cantonese -p to Korean -p (十 *sap6*, 십 *sip*), Cantonese -t to Korean -l (一 *jat1*, 일 *il*), and Cantonese -m to Korean -m (三 *saam1*, 삼 *sam*). Mandarin readings offer no such cue for these characters. The rule tables we release give, for each direction, the ten onset and ten rime rules that cover the most characters, with how often each holds and example characters ranked by how many KRDict words use them. Because rimes are whole spelling units, a coda correspondence is spread over several rime rules there; a teaching version would state it once per coda.
+These are properties of the readings, not yet evidence about learners. They measure the cue a reading makes available, which is an upper bound on what a learner can use. The learner studies above suggest that the cue should matter most when learners read aloud or recall spoken forms (Lee-Kim et al., 2021; Xu et al., 2026) and less in silent word recognition (Wong et al., 2024). They also point to material teachers could try. Cantonese-speaking learners could be shown that their codas carry over: Cantonese -k usually corresponds to Korean -k (學 *hok6*, 학 *hak*) and Japanese -ku or -ki, Cantonese -p to Korean -p (十 *sap6*, 십 *sip*), Cantonese -t to Korean -l (一 *jat1*, 일 *il*), and Cantonese -m to Korean -m (三 *saam1*, 삼 *sam*). Mandarin readings offer no such cue for these characters. The rule tables we release give, for each direction, the ten onset and ten rime rules that cover the most characters, with how often each holds and example characters ranked by how many KRDict words use them. Because rimes are whole spelling units, a coda correspondence is spread over several rime rules there; a teaching version would state it once per coda.
 
 The weakness of Japanese on'yomi as a source is a reminder that correspondences are not symmetric. Japanese keeps traces of the stop codas, so Cantonese predicts Japanese well, but Japanese merged many onsets, vowels and the two nasal codas, so a Japanese reading predicts the other languages poorly.
 
@@ -149,16 +155,38 @@ All code and derived data are openly available at the repository above. The stud
 
 Baxter, W. H., & Sagart, L. (2014). *Old Chinese: A new reconstruction*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199945375.001.0001
 
+Chang, K., Cui, C., Kim, Y., & Mortensen, D. R. (2022). WikiHan: A new comparative dataset for Chinese languages. In *Proceedings of the 29th International Conference on Computational Linguistics* (pp. 3563–3569). https://aclanthology.org/2022.coling-1.314/
+
+Im, J., & Kim, M. (2020). 廣東 粤語와 한국 한자어의 음운 비교 연구: 入聲韻, 陽聲韻을 중심으로 [A phonological comparison of Cantonese and Sino-Korean words: Entering-tone and nasal-coda rhymes]. *中國學 (Journal of Chinese Studies), 73*, 149–166. https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10625732
+
+Kurosawa, A. (2012). *Development of teaching materials on the on reading of kanji for L1-Chinese-speaking learners of Japanese: With a focus on Sino-Japanese words that include nissho or entering tone* (KAKENHI 21520522 final report). https://kaken.nii.ac.jp/en/grant/KAKENHI-PROJECT-21520522/
+
 Lee-Kim, S.-I., Ren, X., & Mok, P. (2021). Phonological similarity effects in cross-script word processing: Evidence from Sino-Korean word processing by Cantonese learners. *The Mental Lexicon, 16*(2-3), 325–361. https://doi.org/10.1075/ml.20001.lee
 
 List, J.-M. (2019). Automatic inference of sound correspondence patterns across multiple languages. *Computational Linguistics, 45*(1), 137–161. https://doi.org/10.1162/coli_a_00344
 
 List, J.-M., Vylomova, E., Forkel, R., Hill, N., & Cotterell, R. (2022). The SIGTYP 2022 shared task on the prediction of cognate reflexes. In *Proceedings of the 4th Workshop on Research in Computational Linguistic Typology and Multilingual NLP*. https://doi.org/10.18653/v1/2022.sigtyp-1.7
 
+Liu, Y., Shi, S., Zhou, Y., & Zhang, X. (2026). Would LLMs be good historical linguists and Chinese dialect learners? In *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)* (pp. 18231–18256). https://doi.org/10.18653/v1/2026.acl-long.831
+
+Lu, L., Wang, J., & Mortensen, D. R. (2024). Improved neural protoform reconstruction via reflex prediction. In *Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)* (pp. 8683–8707). https://aclanthology.org/2024.lrec-main.762/
+
+Luo, X., & Sun, W. (2025). Phonetic reconstruction of the consonant system of Middle Chinese via mixed integer optimization. *Transactions of the Association for Computational Linguistics, 13*, 424–441. https://doi.org/10.1162/tacl_a_00742
+
 Luo, X., Yang, Y., & Sun, J. (2018). A study on the Korean and Chinese pronunciation of Chinese characters and learning Korean as a second language. In *Proceedings of the 32nd Pacific Asia Conference on Language, Information and Computation*. https://aclanthology.org/Y18-1050/
+
+Luo, X., Yang, Y., Sun, J., & Chen, N. (2019). Correspondence between the Korean and Mandarin Chinese pronunciations of Chinese characters: A comparison at the sub-syllabic level. *Buckeye East Asian Linguistics, 4*, 46–56. https://kb.osu.edu/bitstreams/ac3dacfa-8519-4211-8d31-3c16be8008d5/download
 
 National Institute of Korean Language. (n.d.). *Korean Basic Dictionary* (한국어기초사전). https://krdict.korean.go.kr
 
 Nguyen, M., Ngo, G. H., & Chen, N. F. (2018). Multimodal neural pronunciation modeling for spoken languages with logographic origin. In *Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing*. https://doi.org/10.18653/v1/d18-1320
 
+Uni, K., & Miller, P. C. (2015). Malaysian university students and Japanese: The effectiveness of using Cantonese in the phonetic teaching of kanji. *Akita International University Global Review, 7*, 1–22. https://doi.org/10.50866/aiugr.7.0_1
+
 Unicode Consortium. (2026). *Unicode Standard Annex #38: Unicode Han Database (Unihan)*, Unicode 18.0. https://www.unicode.org/reports/tr38/
+
+Wang, N. (2016). 中国語話者を対象とする日本漢字音教育のための基礎的研究：日本語能力試験2級漢語を中心として [Basic research for teaching Japanese kanji readings to Chinese speakers: Focusing on JLPT level 2 Sino-Japanese words] [Doctoral dissertation, Osaka University]. https://ir.library.osaka-u.ac.jp/repo/ouka/all/55709/28071_Dissertation.pdf
+
+Wong, B. W. L., Hemelstrand, S., & Inoue, T. (2024). Revisiting the influence of phonological similarity on cognate processing: Evidence from Cantonese-Japanese bilinguals. *Quarterly Journal of Experimental Psychology*. Advance online publication. https://doi.org/10.1177/17470218241242631
+
+Xu, Y., Yoshihara, M., Lupker, S. J., & Nakayama, M. (2026). When and how phonological similarity facilitates logographic cognate processing: An examination with Chinese-Japanese bilinguals. *Journal of Memory and Language, 150*, 104768. https://doi.org/10.1016/j.jml.2026.104768
