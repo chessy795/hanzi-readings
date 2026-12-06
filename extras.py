@@ -45,8 +45,8 @@ E += ['']
 
 wt = {c: sum(pos[c][0].values()) + sum(pos[c][1].values()) for c in main}
 P = evaluate(main)
-E += ['## 2. Whole-syllable accuracy weighted by KRDict word count', '',
-      f'Each character counts once per KRDict Sino-Korean word that uses it ({sum(wt.values()):,} uses; median {sorted(wt.values())[len(wt) // 2]} per character).', '',
+E += ['## 2. Whole-syllable accuracy weighted by KRDict word count (Japanese and Vietnamese use the same Korean counts)', '',
+      f'Each character counts once per occurrence in an eligible KRDict headword ({sum(wt.values()):,} occurrences; median {sorted(wt.values())[len(wt) // 2]} per character).', '',
       '| target | source | unweighted | weighted |', '|---|---|---|---|']
 for t in ('ko', 'ja', 'vi'):
     for s in ('zh', 'yue'):

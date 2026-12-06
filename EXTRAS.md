@@ -12,9 +12,9 @@ Adjusted share = (I - E) / (H(target) - E), where I is the mutual information in
 | Korean | 8.20 | 0.49 (6.75, 5.37) | 0.62 (7.28, 5.79) | 0.44 (6.22, 4.69) | – | 0.68 (7.71, 6.67) |
 | Vietnamese | 9.36 | 0.34 (7.48, 6.50) | 0.39 (7.87, 6.93) | 0.26 (6.73, 5.80) | 0.39 (7.71, 6.67) | – |
 
-## 2. Whole-syllable accuracy weighted by KRDict word count
+## 2. Whole-syllable accuracy weighted by KRDict word count (Japanese and Vietnamese use the same Korean counts)
 
-Each character counts once per KRDict Sino-Korean word that uses it (38,948 uses; median 8 per character).
+Each character counts once per occurrence in an eligible KRDict headword (38,948 occurrences; median 8 per character).
 
 | target | source | unweighted | weighted |
 |---|---|---|---|
