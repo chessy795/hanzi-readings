@@ -1,6 +1,6 @@
 """Two reviewer checks for the preprint, run on the main set (1,912 characters).
-1. Conditional entropy of the target syllable given the source syllable (no model, Miller-Madow corrected).
-2. Accuracy weighted by how many KRDict Sino-Korean words use each character.
+1. Chance-adjusted mutual information between source and target syllable: (I - E) / (H(target) - E), E = mean over shuffles.
+2. Accuracy weighted by each character's occurrences in eligible KRDict headwords.
 Reuses the definitions of readings.py (its code up to the first evaluation) and writes EXTRAS.md."""
 import collections, math, random
 src = open('readings.py', encoding='utf8').read()
@@ -33,7 +33,7 @@ E = ['# Extra checks (main set, 1,912 characters)', '',
      '## 1. Information a source gives about the target syllable, adjusted for chance (no model, no tone)', '',
      'Adjusted share = (I - E) / (H(target) - E), where I is the mutual information in bits and E its mean when the source '
      'syllables are shuffled over the characters (200 shuffles). Shuffling keeps each source’s number of distinct syllables, '
-     'so sources with many syllables get no credit for it. Higher = better guide; cells show adjusted share (I, E in bits).', '',
+     'so sources with many syllables get no credit for it. Shares are of above-chance target uncertainty. Higher = better guide; cells show adjusted share (I, E in bits).', '',
      '| target | H(target) | ' + ' | '.join(f'from {NAMES[s]}' for s in NAMES) + ' |', '|---|---|' + '---|' * len(NAMES)]
 for t in NAMES:
     ht = H(collections.Counter(syl(read[c][t]) for c in main)); row = []

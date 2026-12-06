@@ -2,7 +2,7 @@
 
 ## 1. Information a source gives about the target syllable, adjusted for chance (no model, no tone)
 
-Adjusted share = (I - E) / (H(target) - E), where I is the mutual information in bits and E its mean when the source syllables are shuffled over the characters (200 shuffles). Shuffling keeps each source’s number of distinct syllables, so sources with many syllables get no credit for it. Higher = better guide; cells show adjusted share (I, E in bits).
+Adjusted share = (I - E) / (H(target) - E), where I is the mutual information in bits and E its mean when the source syllables are shuffled over the characters (200 shuffles). Shuffling keeps each source’s number of distinct syllables, so sources with many syllables get no credit for it. Shares are of above-chance target uncertainty. Higher = better guide; cells show adjusted share (I, E in bits).
 
 | target | H(target) | from Mandarin | from Cantonese | from Japanese | from Korean | from Vietnamese |
 |---|---|---|---|---|---|---|
